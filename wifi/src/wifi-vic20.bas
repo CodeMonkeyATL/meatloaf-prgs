@@ -5,14 +5,14 @@
 50 print chr$(147);chr$(142);
 60 gosub10000
 
-200 x=fre(0):bi$=" choose your option"
+200 x=fre(0):print"{blk}";:bi$=" choose your option"
 210 bc=1:gosub20000
-220 bi$=left$(sp$,3)+"w g i s f r q ?"
-230 bc=4:gosub20000
+220 bi$=left$(sp$,3)+"{red}w{pur} g i s f {red}r{pur} q {blu}?{blk}"
+230 bc=4:bp=2:gosub20000
 240 geta$
 250 ifa$="g"thengosub4100:goto200
 260 ifa$="i"thengosub4200:goto200
-270 ifa$="s"thengosub4400:goto200
+270 ifa$="s"thengosub4450:goto200
 280 ifa$="r"thengosub3150:goto200
 290 ifa$="q"thenprint chr$(147);"{blu}":end
 300 ifa$="f"thengosub4300:goto200
@@ -21,14 +21,16 @@
 330 goto240
 
 1000 printchr$(147);chr$(14):bt=1:gosub4100:gosub4200:gosub4400
-1100 sn$="":print:print"enter new wifi ssid":inputsn$
+1100 rt$="":sn$="":print:print"enter new wifi ssid":inputsn$
 1110 pn$="":print"enter new wifi pass":inputpn$
 1120 gosub3050:print:gosub3400
 1126 ifrt$="y"thengoto1000
-1127 ifrt$<>"y"thenprintchr$(142):goto1150
+1127 ifrt$="n"thengoto1150
 1130 gosub3000:print"set wifi ssid to:":print" {blk}";sc$;"{blu}"
 1140 gosub3100:print;left$(sp$,9)+"wifi ip:":print" {blk}";ip$;"{blu}": print
-1150 bt=0:printchr$(147):gosub10000:return
+1145 print"press any key"
+1146 geta$:ifa$=""then1146
+1150 printchr$(147);chr$(142):bt=0:gosub10000:return
 
 3000 if rh then 3020
 3010 sc$="testssid":return
@@ -50,7 +52,7 @@
 3220 open1,dr,15,"scan":input#1,s:close1:return
 
 3250 if rh then 3270
-3260 s$="access-point<"+str$(x)+">":return
+3260 s$="Home-AP<"+str$(x)+">":return
 3270 z$="scanresult,"+str$(x)
 3280 open1,dr,15,z$:input#1,r$,s$:close1:return
 
@@ -64,12 +66,12 @@
 3600 bi$="{reverse on}{red}ssid set failed!{blu}{reverse off}":bc=2:bp=4:gosub20000
 3610 print"current ssid:":print"{blk}";sc$;"{blu}"
 3620 print"requested ssid:":print"{blk}";sn$;"{blu}":print
-3620 gosub3800:return
+3630 gosub3800:return
 
 3800 bi$="{blu}try again? (y/n) {blu}":bc=2:bp=2:gosub20000
 3820 gets$
 3830 ifs$="y"thenrt$="y":return
-3830 ifs$="n"thenrt$="n":return
+3835 ifs$="n"thenrt$="n":return
 3840 goto3820
 
 4100 gosub3000:bi$="current ssid:":bc=1:gosub20000
@@ -87,25 +89,17 @@
 4420 gosub3200:print"{reverse off}{red}";:forx=0tos:gosub3250:prints$:next:print"{blu}"
 4430 return
 
-4500 print"{blk}w{blu}:set wifi ssid/pass"
-4520 print"{blk}g{blu}:get wifi ssid"
-4530 print"{blk}i{blu}:ip address"
-4540 print"{blk}s{blu}:scan wifi aps"
-4550 print"{blk}f{blu}:get ml fw version"
-4560 print"{blk}r{blu}:reset ml"
-4570 print"{blk}q{blu}:quit"
-4580 print"{blk}?{blu}:show help"
-4590 print:return
+4450 printchr$(147);chr$(14):bt=1:gosub4400:goto1145
 
-4700 bi$="  wifi ssid config"
-4710 bc=1:gosub20000
-4720 bi$=left$(sp$,4)+"by -deadline-"
-4725 bc=3:gosub20000
-4730 bi$=">github.com/cityxen"
-4725 bc=3:gosub20000
-4740 bi$=" /meatloaf-prgs/wifi"
-4725 bc=4:gosub20000
-4750 return
+4500 print" {red}w{blk}:set wifi ssid/pass"
+4520 print" {pur}g{blk}:get wifi ssid"
+4530 print" {pur}i{blk}:ip address"
+4540 print" {pur}s{blk}:scan wifi aps"
+4550 print" {pur}f{blk}:get ml fw version"
+4560 print" {red}r{blk}:reset ml"
+4570 print" {pur}q{blk}:quit"
+4580 print" {blu}?{blk}:show help"
+4590 print:return
 
 10000 l$=chr$(223):r$=chr$(233):sp$="                      "
 10010 printchr$(147);"{blk}";:bt=0
@@ -133,7 +127,7 @@
 20040 return
 20100 bt=0
 20110dimbx$(15)
-20120data117,96,105,106,96,107,98,125,176,96,174,173,96,189,179,171
+20120data117,96,105,106,96,107,98,104,176,96,174,173,96,189,125,125
 20140fort=0to15:readx:bx$(t)=chr$(x):nextt:return
 21100printbx$(bt*8+0);:fori=1to20:printbx$(bt*8+1);:nexti:printbx$(bt*8+2);:return
 21200printbx$(bt*8+3);:fori=1to20:printbx$(bt*8+4);:nexti:printbx$(bt*8+5):return
