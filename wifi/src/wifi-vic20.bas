@@ -1,5 +1,4 @@
-10 dr=peek(250):if dr > 15 then dr=peek(186)
-20 if dr=0thendr=30
+10 dr=30
 30 rh=1
 40 gosub20100
 50 print chr$(147);chr$(142);
