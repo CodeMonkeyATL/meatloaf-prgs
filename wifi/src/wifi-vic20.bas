@@ -44,7 +44,8 @@
 3110 ip$="12.12.12.12":return
 3120 open1,dr,15,"localip":input#1,ip$:close1:return
 
-3150 bi$="meatloaf reset:":bc=1:gosub20000
+3150 if rh then open1,dr,15,"reset":input#1,a$:close1
+3155 bi$="meatloaf reset:":bc=1:gosub20000
 3160 bi$="  command sent":bc=4:gosub20000:return
 
 3200 if rh then 3220
