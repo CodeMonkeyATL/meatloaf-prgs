@@ -60,8 +60,12 @@
 3310 em$="v1.2.3":return
 3320 open1,dr,15,"i:":input#1,en,em$,et,es:close1:return
 
-3400 gosub3000:ifsc$=sn$thenprint"{red}ssid set success!{blu}":return
-3420 ifsc$<>sn$thengosub3600:return
+3400 print"connecting";:z=ti
+3405 gosub3000:ifsc$=sn$thenprint:print"{red}ssid set success!{blu}":return
+3410 ifti-z>=600thenprint:gosub3600:return
+3415 print".";:t=ti
+3420 ifti-t<60then3420
+3425 goto3405
 
 3600 bi$="{reverse on}{red}ssid set failed!{blu}{reverse off}":bc=2:bp=4:gosub20000
 3610 print"current ssid:":print"{blk}";sc$;"{blu}"
