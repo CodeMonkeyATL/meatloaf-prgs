@@ -10,10 +10,17 @@ on:
   push:
     tags:
       - 'v*'
+  # by hand: Actions tab > Run workflow, or gh workflow run build-prg.yml -f file=wifi/src/<name>.bas
+  workflow_dispatch:
+    inputs:
+      file:
+        description: 'the .bas file to build (empty builds them all)'
+        required: false
+        default: ''
 
 jobs:
   build:
-    if: github.event.pull_request.merged == true || startsWith(github.ref, 'refs/tags/')
+    if: github.event.pull_request.merged == true || startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
 
     steps:
@@ -31,9 +38,19 @@ jobs:
 
       - name: determine bas files
         id: basfiles
+        env:
+          # passed through env so the input can't inject shell commands
+          INPUT_FILE: ${{ github.event.inputs.file }}
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then
             files=$(git diff --name-only ${{ github.event.pull_request.base.sha }} ${{ github.event.pull_request.head.sha }} | grep '\.bas$' || true)
+          elif [ -n "$INPUT_FILE" ]; then
+            # a manual run for one file: it must be a tracked .bas file
+            if [[ "$INPUT_FILE" != *.bas ]] || ! git ls-files --error-unmatch -- "$INPUT_FILE" >/dev/null 2>&1; then
+              echo "::error::$INPUT_FILE is not a .bas file in the repo"
+              exit 1
+            fi
+            files="$INPUT_FILE"
           else
             files=$(git ls-files '*.bas')
           fi
