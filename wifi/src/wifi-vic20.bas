@@ -112,13 +112,14 @@
 10030 bi$=l$+"{reverse on}   {reverse off}"+r$+"{reverse on}{cyan} {blk}{reverse off}"
 10040 bi$=bi$+"Meatloaf WiFi":bc=1:bp=1:gosub20000
 10060 bi$=" "+l$+"{reverse on} {reverse off}"+r$+" "+"{reverse on}{green} {blk}{reverse off}"
-10070 bi$=bi$+" by -deadline-":bc=3:gosub20000
+10070 bi$=bi$+" by {red}-deadline-{blk}":bc=3:gosub20000
 10090 bi$="  {reverse on} {reverse off}  {reverse on}{yellow} {blk}{reverse off}"
 10100 bi$=bi$+"github/cityxen":bc=3:gosub20000
 10120 bi$="  {reverse on} {reverse off}  {reverse on}{pur} {blk}{reverse off}"
 10130 bi$=bi$+"/meatloaf-prgs":bc=3:gosub20000
 10150 bi$="  {reverse on} {reverse off}  {reverse on}{red} {blk}{reverse off}"
-10160 bi$=bi$+"/wifi-vic20":bc=4:bp=3:gosub20000
+10160 bi$=bi$+"/wifi-vic20":bc=3:bp=3:gosub20000
+10165 bi$="{blu}{reverse on} v2 by CodeMonkeyATL{reverse off}{blk}":bc=4:gosub20000
 10170 return
 
 20000 ifbc<3thenprint"{$b0}"h$"{$ae}";
