@@ -6,7 +6,7 @@
 
 200 x=fre(0):print"{blk}";:bi$=" Choose your option"
 210 bc=1:gosub20000
-220 bi$="   {red}w{pur} g i s f {red}r{pur} q {blu}?{blk}"
+220 bi$="   {red}W{pur} G I S F {red}R{pur} Q {blu}?{blk}"
 230 bc=4:bp=2:gosub20000
 240 geta$
 250 ifa$="g"thengosub4100:goto200
