@@ -20,7 +20,8 @@
 330 goto240
 
 1000 print"{clr}":gosub4100:gosub4200:gosub4400
-1100 rt$="":sn$="":print:print"Enter new WiFi SSID":inputsn$
+1100 rt$="":sn$="":print:print"New SSID, Return=back":inputsn$
+1105 ifsn$=""then1150
 1110 pn$="":print"Enter new WiFi pass":inputpn$
 1120 print:print"Connecting";:gosub3050:gosub3400
 1126 ifrt$="y"thengoto1000
