@@ -104,8 +104,7 @@
 4540 print" {pur}S{blk}:Scan WiFi APs"
 4550 print" {pur}F{blk}:Get ML FW version"
 4560 print" {red}R{blk}:Reset ML"
-4570 print" {pur}Q{blk}:Quit"
-4580 print" {blu}?{blk}:Show help"
+4570 print" {pur}Q{blk}:Quit   {blu}?{blk}:Show help"
 4590 print:return
 
 10000 print"{clr}{blk}";
