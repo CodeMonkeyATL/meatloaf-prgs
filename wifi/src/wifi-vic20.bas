@@ -75,16 +75,13 @@
 
 3500 print"Getting IP";:z=ti
 3505 gosub3100:ifip$<>"0.0.0.0"thenprint:return
-3510 ifti-z>=600thenprint:goto3650
+3510 ifti-z>=600thenprint:print"{red}No IP: check password{blu}":gosub3800:return
 3515 gosub3450:goto3505
 
 3600 bi$="{reverse on}{red}SSID set failed!{blu}{reverse off}":bc=2:bp=4:gosub20000
 3610 print"Current SSID:":print"{blk}";sc$;"{blu}"
 3620 print"Requested SSID:":print"{blk}";sn$;"{blu}":print
 3630 gosub3800:return
-
-3650 bi$="{reverse on}{red}No IP address!{blu}{reverse off}":bc=2:bp=4:gosub20000
-3660 print"Check the password":print:gosub3800:return
 
 3800 bi$="{blu}Try again? (Y/N) {blu}":bc=2:bp=2:gosub20000
 3820 gets$
