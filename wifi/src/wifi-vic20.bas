@@ -65,16 +65,26 @@
 3320 open1,dr,15,"ui":input#1,en,em$,et,es:close1:return
 
 3400 z=ti
-3405 gosub3000:ifsc$=sn$thenprint:print"{red}SSID set success!{blu}":return
+3405 gosub3000:ifsc$=sn$thenprint:print"{red}SSID set success!{blu}":goto3500
 3410 ifti-z>=600thenprint:gosub3600:return
-3415 print".";:t=ti
-3420 ifti-t<60then3420
-3425 goto3405
+3415 gosub3450:goto3405
+
+3450 print".";:t=ti
+3455 ifti-t<60then3455
+3460 return
+
+3500 print"Getting IP";:z=ti
+3505 gosub3100:ifip$<>"0.0.0.0"thenprint:return
+3510 ifti-z>=600thenprint:goto3650
+3515 gosub3450:goto3505
 
 3600 bi$="{reverse on}{red}SSID set failed!{blu}{reverse off}":bc=2:bp=4:gosub20000
 3610 print"Current SSID:":print"{blk}";sc$;"{blu}"
 3620 print"Requested SSID:":print"{blk}";sn$;"{blu}":print
 3630 gosub3800:return
+
+3650 bi$="{reverse on}{red}No IP address!{blu}{reverse off}":bc=2:bp=4:gosub20000
+3660 print"Check the password":print:gosub3800:return
 
 3800 bi$="{blu}Try again? (Y/N) {blu}":bc=2:bp=2:gosub20000
 3820 gets$
@@ -86,6 +96,7 @@
 4120 bi$=sc$:bc=4:gosub20000:return
 
 4200 gosub3100:bi$="Current IP:":bc=1:gosub20000
+4210 ifip$="0.0.0.0"thenip$="Not connected"
 4220 bi$="   "+ip$:bc=4:gosub20000:return
 
 4300 gosub3300:bi$="FW version:":bc=1:gosub20000
