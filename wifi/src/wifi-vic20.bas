@@ -34,7 +34,7 @@
 
 3000 ifrhthen3020
 3010 sc$="testssid":return
-3020 open1,dr,15,"getssid":input#1,z$:close1:sc$="":ifz$=""thenreturn
+3020 open1,dr,15,"getssid":input#1,z$:close1:sc$="":ifz$=""orz$="31"thenreturn
 3025 fori=1tolen(z$):p=asc(mid$(z$,i,1)):ifp>64andp<91thenp=p+128
 3030 ifp>96andp<123thenp=p-32
 3035 sc$=sc$+chr$(p):next:return
@@ -90,6 +90,7 @@
 3840 goto3820
 
 4100 gosub3000:bi$="Current SSID:":bc=1:gosub20000
+4110 ifsc$=""thensc$="Not set"
 4120 bi$=sc$:bc=4:gosub20000:return
 
 4200 gosub3100:bi$="Current IP:":bc=1:gosub20000
