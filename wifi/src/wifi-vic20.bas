@@ -26,7 +26,7 @@
 3010 sc$="testssid":ip$="12.12.12.12":rs=-50:return
 
 3050 ifrhthen3070
-3060 en=-(sn$<>"testssid"):sc$=sn$:ip$="12.12.12.12":return
+3060 en=-(sn$<>"testssid"):em$="test fail":sc$=sn$:ip$="12.12.12.12":return
 3070 open1,dr,15,"wifi:connect,"+sn$+","+pn$:input#1,en,em$,sc$,ip$:close1:return
 
 3150 ifrhthenopen1,dr,15,"reset":close1
@@ -41,7 +41,7 @@
 3300 ifrhthenopen1,dr,15,"ui":input#1,en,em$,et,es:close1:return
 3310 em$="v1.2.3":return
 
-3600 bi$="{reverse on}{red}Could not connect{blu}{reverse off}":bc=2:bp=3:gosub20000
+3600 v=len(em$):bi$="{reverse on}{red}"+em$+"{blu}{reverse off}":bc=2:bp=4+(v>16)*(v-16):gosub20000
 3800 bi$="{blu}Try again? (Y/N) ":bc=2:bp=1:gosub20000
 3820 gets$:ifs$<>"y"ands$<>"n"then3820
 3830 return
@@ -64,7 +64,8 @@
 4320 bc=4:goto20000
 
 4400 bi$="Scanning WiFi APs...":bc=2:gosub20000
-4420 gosub3200:print"{reverse off}{red}";:ifs=0then4445
+4420 gosub3200:print"{reverse off}{red}";:ifenthenprintem$
+4425 ifs=0then4445
 4430 forx=1tos:gosub3250:p=val(em$):i=-(p>-80)-(p>-70)-(p>-60)
 4440 printleft$("{reverse on}",-(i>1))mid$("{$a4}{$b9}{$b8}{$a3}",i+1,1)"{reverse off} "s$:next
 4445 print"{blu}":return
