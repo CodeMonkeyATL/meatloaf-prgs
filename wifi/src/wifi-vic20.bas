@@ -5,10 +5,10 @@
 80 ifnfthenbi$="Needs newer ML FW":bc=2:gosub20000
 
 200 x=fre(0):print"{blk}";:bi$=" Choose your option":bc=1:gosub20000
-220 bi$="   {red}W{pur} I S {red}L{pur} F {red}R{pur} Q {blu}?{blk}":bc=4:bp=2:gosub20000
-240 geta$:i=0:forx=1to8:ifa$=mid$("frq?iswl",x,1)theni=x
+220 bi$="  {red}W{pur} I S {red}L E{pur} F {red}R{pur} Q {blu}?{blk}":bc=4:bp=1:gosub20000
+240 geta$:i=0:forx=1to9:ifa$=mid$("frq?iswle",x,1)theni=x
 250 next:ifi=0or(i>4andnf<>0)then240
-260 onigosub4300,3150,270,280,4200,4450,1000,4600:goto200
+260 onigosub4300,3150,270,280,4200,4450,1000,4600,4700:goto200
 270 print"{clr}{blu}{swuc}{$09}":end
 280 gosub10000:goto4500
 
@@ -56,7 +56,7 @@
 
 4200 gosub3000:bi$="Current SSID:":bc=1:gosub20000:ifsc$=""thensc$="Not set"
 4220 bi$=sc$:iflen(sc$)>20thenbi$=left$(sc$,12)+"{$5f}"+right$(sc$,7)
-4230 bc=3:gosub20000:ifip$="0.0.0.0"thenbi$="Not connected":bc=4:goto20000
+4230 bc=3:gosub20000:ifem$>"d"thenbi$="WiFi "+em$:bc=4:goto20000
 4240 bi$="IP "+ip$:bc=3:gosub20000:bi$="Signal "+str$(rs)+" dBm":bc=4:goto20000
 
 4300 gosub3300:bi$="FW version:":bc=1:gosub20000
@@ -73,14 +73,17 @@
 4450 print"{clr}":gosub4400:goto1145
 
 4500 print" {red}W{blk}:Set WiFi SSID/pass":print" {pur}I{blk}:WiFi status":print" {pur}S{blk}:Scan WiFi APs"
-4540 print" {red}L{blk}:List/forget saved":print" {pur}F{blk}:Get ML FW version":print" {red}R{blk}:Reset ML"
-4570 print" {pur}Q{blk}:Quit   {blu}?{blk}:Show help":print:return
+4540 print" {red}L{blk}:List/forget saved":print" {red}E{blk}:WiFi on/off"
+4570 print" {pur}F{blk}:FW version {red}R{blk}:Reset":print" {pur}Q{blk}:Quit   {blu}?{blk}:Show help":print:return
 
 4600 print"{clr}":x=0:gosub3900:s=val(s$):bi$="Saved WiFi networks:":bc=2:gosub20000
 4610 print"{red}";:ifsthenforx=1tos:gosub3900:printx;s$:next
 4620 print"{blu}":ifs=0then1145
 4630 sn$="":print"Forget #, Return=back":inputsn$:ifsn$=""then1150
 4650 gosub3950:print:printem$" "sc$:goto1145
+
+4700 gosub3000:z$="wifi:"+mid$("disableenable",1-7*(em$="disabled"),7):gosub3910
+4720 print"{clr}":bi$="WiFi "+s$:bc=2:gosub20000:goto1145
 
 10000 print"{clr}{blk}";:bi$=l$+"{reverse on}   {reverse off}"+r$+"{reverse on}{cyan} {blk}{reverse off}Meatloaf WiFi":bc=1:bp=1:gosub20000
 10060 bi$=" "+l$+"{reverse on} {reverse off}"+r$+" {reverse on}{green} {blk}{reverse off} by {red}-deadline-{blk}":bc=3:gosub20000
