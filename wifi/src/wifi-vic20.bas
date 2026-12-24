@@ -74,7 +74,7 @@
 
 4500 print" {red}W{blk}:Set WiFi SSID/pass":print" {pur}I{blk}:WiFi status":print" {pur}S{blk}:Scan WiFi APs"
 4540 print" {red}L{blk}:List/forget saved":print" {red}E{blk}:WiFi on/off"
-4570 print" {pur}F{blk}:FW version {red}R{blk}:Reset":print" {pur}Q{blk}:Quit   {blu}?{blk}:Show help":print:return
+4570 print" {red}R{blk}:Reset {pur}F{blk}:FW version":print" {pur}Q{blk}:Quit   {blu}?{blk}:Show help":print:return
 
 4600 print"{clr}":x=0:gosub3900:s=val(s$):bi$="Saved WiFi networks:":bc=2:gosub20000
 4610 print"{red}";:ifsthenforx=1tos:gosub3900:printx;s$:next
