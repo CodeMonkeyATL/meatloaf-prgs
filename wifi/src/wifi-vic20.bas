@@ -5,10 +5,10 @@
 80 ifnfthenbi$="Needs newer ML FW":bc=2:gosub20000
 
 200 x=fre(0):print"{blk}";:bi$=" Choose your option":bc=1:gosub20000
-220 bi$="  {red}W{pur} I S {red}L E{pur} F {red}R{pur} Q {blu}?{blk}":bc=4:bp=1:gosub20000
-240 geta$:i=0:forx=1to9:ifa$=mid$("frq?iswle",x,1)theni=x
+220 bi$="   {red}W{pur} I S {red}L E R{pur} Q {blu}?{blk}":bc=4:bp=2:gosub20000
+240 geta$:i=0:forx=1to8:ifa$=mid$("irq?swle",x,1)theni=x
 250 next:ifi=0or(i>4andnf<>0)then240
-260 onigosub4300,3150,270,280,4200,4450,1000,4600,4700:goto200
+260 onigosub4300,3150,270,280,4450,1000,4600,4700:goto200
 270 print"{clr}{blu}{swuc}{$09}":end
 280 gosub10000:goto4500
 
@@ -39,7 +39,7 @@
 3260 em$=str$(-20-15*x):s$="Home-AP<"+str$(x)+">":return
 
 3300 ifrhthenopen1,dr,15,"ui":input#1,en,em$,et,es:close1:return
-3310 em$="v1.2.3":return
+3310 em$=h$+h$:return
 
 3600 v=len(em$):bi$="{reverse on}{red}"+em$+"{blu}{reverse off}":bc=2:bp=4+(v>16)*(v-16):gosub20000
 3800 bi$="{blu}Try again? (Y/N) ":bc=2:bp=1:gosub20000
@@ -59,9 +59,10 @@
 4230 bc=3:gosub20000:ifem$>"d"thenbi$="WiFi "+em$:bc=4:goto20000
 4240 bi$="IP "+ip$:bc=3:gosub20000:bi$="Signal "+str$(rs)+" dBm":bc=4:goto20000
 
-4300 gosub3300:bi$="FW version:":bc=1:gosub20000
-4310 bi$=em$:iflen(em$)>20thenbi$="{$5f}"+right$(em$,19)
-4320 bc=4:goto20000
+4300 print"{clr}":gosub3300:bi$="Firmware version:":bc=1:gosub20000:em$=mid$(em$,14)
+4310 forx=1tolen(em$)step20:bi$=mid$(em$,x,20):bc=3-(x+20>len(em$)):gosub20000:next
+4320 ifnf=0thengosub4200
+4330 goto1145
 
 4400 bi$="Scanning WiFi APs...":bc=2:gosub20000
 4420 gosub3200:print"{reverse off}{red}";:ifenthenprintem$
@@ -72,9 +73,9 @@
 
 4450 print"{clr}":gosub4400:goto1145
 
-4500 print" {red}W{blk}:Set WiFi SSID/pass":print" {pur}I{blk}:WiFi status":print" {pur}S{blk}:Scan WiFi APs"
-4540 print" {red}L{blk}:List/forget saved":print" {red}E{blk}:WiFi on/off"
-4570 print" {red}R{blk}:Reset {pur}F{blk}:FW version":print" {pur}Q{blk}:Quit   {blu}?{blk}:Show help":print:return
+4500 print" {red}W{blk}:Set WiFi SSID/pass":print" {pur}I{blk}:Status, FW version"
+4540 print" {pur}S{blk}:Scan WiFi APs":print" {red}L{blk}:List/forget saved":print" {red}E{blk}:WiFi on/off"
+4570 print" {red}R{blk}:Reset ML":print" {pur}Q{blk}:Quit   {blu}?{blk}:Show help":print:return
 
 4600 print"{clr}":x=0:gosub3900:s=val(s$):bi$="Saved WiFi networks:":bc=2:gosub20000
 4610 print"{red}";:ifsthenforx=1tos:gosub3900:printx;s$:next
