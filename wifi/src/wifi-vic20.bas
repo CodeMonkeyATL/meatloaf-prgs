@@ -79,8 +79,8 @@
 
 4200 gosub3000:bi$="Current SSID:":bc=1:gosub20000
 4210 ifsc$=""thensc$="Not set"
-4220 bi$=sc$:bc=3:gosub20000
-4230 ifip$="0.0.0.0"thenbi$="Not connected":bc=4:goto20000
+4220 bi$=sc$:iflen(sc$)>20thenbi$=left$(sc$,12)+"{$5f}"+right$(sc$,7)
+4230 bc=3:gosub20000:ifip$="0.0.0.0"thenbi$="Not connected":bc=4:goto20000
 4240 bi$="IP "+ip$:bc=3:gosub20000
 4250 bi$="Signal "+str$(rs)+" dBm":bc=4:goto20000
 
@@ -92,8 +92,8 @@
 4400 bi$="Scanning WiFi APs...":bc=2:gosub20000
 4420 gosub3200:print"{reverse off}{red}";:ifsthenforx=1tos:gosub4440:next
 4430 print"{blu}":return
-4440 gosub3250:p=val(em$):i=-(p>-90)-(p>-80)-(p>-70)-(p>-60)
-4445 print"{reverse on}"left$("    ",i)"{reverse off}"spc(4-i)" "s$:return
+4440 gosub3250:p=val(em$):i=-(p>-80)-(p>-70)-(p>-60)
+4445 printleft$("{reverse on}",-(i>1))mid$("{$a4}{$b9}{$b8}{$a3}",i+1,1)"{reverse off} "s$:return
 
 4450 print"{clr}":gosub4400:goto1145
 
