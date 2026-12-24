@@ -12,7 +12,8 @@
 270 print"{clr}{blu}{swuc}{$09}":end
 280 gosub10000:goto4500
 
-1000 print"{clr}{blk}":gosub4200:gosub4400:sn$="":print:print"New SSID, Return=back":inputsn$
+1000 print"{clr}{blk}":gosub4200:ifem$="disabled"then1145
+1010 gosub4400:sn$="":print:print"New SSID, Return=back":inputsn$
 1105 ifsn$=""then1150
 1110 pn$="":print"Pass, Ret=saved/open":inputpn$:print:print"Connecting...":gosub3050
 1125 ifenthengosub3600:on1-(s$="n")goto1000,1150
