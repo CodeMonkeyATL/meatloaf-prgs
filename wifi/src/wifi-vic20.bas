@@ -54,15 +54,16 @@
 3950 ifrhthenopen1,dr,15,"wifi:forget,"+sn$:input#1,en,em$,sc$:close1:return
 3960 en=0:em$="forgot":sc$=sn$:return
 
-4200 gosub3000:bi$="Current SSID:":bc=1:gosub20000:ifsc$=""thensc$="Not set"
+4200 bc=1
+4205 gosub3000:bi$="Current SSID:":gosub20000:ifsc$=""thensc$="Not set"
 4220 bi$=sc$:iflen(sc$)>20thenbi$=left$(sc$,12)+"{$5f}"+right$(sc$,7)
 4230 bc=3:gosub20000:ifem$>"d"thenbi$="WiFi "+em$:bc=4:goto20000
 4240 bi$="IP "+ip$:bc=3:gosub20000:bi$="Signal "+str$(rs)+" dBm":bc=4:goto20000
 
 4300 print"{clr}":gosub3300:bi$="Firmware version:":bc=1:gosub20000:em$=mid$(em$,14)
-4310 forx=1tolen(em$)step20:bi$=mid$(em$,x,20):bc=3-(x+20>len(em$)):gosub20000:next
-4320 ifnf=0thengosub4200
-4330 goto1145
+4310 forx=1tolen(em$)step20:bi$=mid$(em$,x,20):bc=3:gosub20000:next
+4320 ifnfthenbc=4:gosub20030:goto1145
+4325 gosub4205:goto1145
 
 4400 bi$="Scanning WiFi APs...":bc=2:gosub20000
 4420 gosub3200:print"{reverse off}{red}";:ifenthenprintem$
