@@ -36,6 +36,30 @@ jobs:
           sudo chmod +x /usr/local/bin/petcat
           echo "petcat installed"
 
+      # exomizer packs wifi-c64 with its machine-code title screen into one self-extracting PRG
+      # (CityXen's build_config.bat does the same). Built from source at a pinned release.
+      - name: cache exomizer
+        id: exo-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/exomizer
+          key: exomizer-3.1.2-df77c879
+
+      - name: build exomizer
+        if: steps.exo-cache.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get install -y -qq bison flex
+          git clone --quiet https://bitbucket.org/magli143/exomizer.git /tmp/exomizer
+          git -C /tmp/exomizer checkout --quiet df77c879ce2addc027043e5e80e3992a2ec99eb9
+          make -C /tmp/exomizer/src -j exomizer
+          mkdir -p ~/exomizer
+          cp /tmp/exomizer/src/exomizer ~/exomizer/
+
+      - name: install exomizer
+        run: |
+          sudo cp ~/exomizer/exomizer /usr/local/bin/exomizer
+          exomizer 2>&1 | head -n 1 || true
+
       - name: determine bas files
         id: basfiles
         env:
@@ -43,7 +67,8 @@ jobs:
           INPUT_FILE: ${{ github.event.inputs.file }}
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-            files=$(git diff --name-only ${{ github.event.pull_request.base.sha }} ${{ github.event.pull_request.head.sha }} | grep '\.bas$' || true)
+            # deleted files (d) are left out: there is nothing to build
+            files=$(git diff --name-only --diff-filter=d ${{ github.event.pull_request.base.sha }} ${{ github.event.pull_request.head.sha }} | grep '\.bas$' || true)
           elif [ -n "$INPUT_FILE" ]; then
             # a manual run for one file: it must be a tracked .bas file
             if [[ "$INPUT_FILE" != *.bas ]] || ! git ls-files --error-unmatch -- "$INPUT_FILE" >/dev/null 2>&1; then
@@ -71,6 +96,8 @@ jobs:
               *-vic20-8k.bas)    flags="-w2 -l 1201" ;;
               *-vic20-16k.bas)   flags="-w2 -l 1201" ;;
               *-c64.bas)         flags="-w2 -l 0801" ;;
+              *-c16.bas)         flags="-w3 -l 1001" ;;
+              *-plus4.bas)       flags="-w3 -l 1001" ;;
               *-c128.bas)        flags="-w70 -l 1c01" ;;
               *-mega65.bas)      flags="-w65 -l 2001" ;;
               *-x16.bas)         flags="-w2 -l 0801" ;;
@@ -78,8 +105,26 @@ jobs:
               *)                 flags="-w2" ;;
             esac
 
-            echo "Building $f → $outdir/${base}"
-            petcat $flags -o "$outdir/${base}" "$f"
+            # names the programs load each other by, where they differ from the source's name
+            name="$base"
+            case "$f" in
+              wifi/src/wifi-loader.bas)         name="wifi" ;;
+              wifi/src/wifi-loader-mega65.bas)  name="wifi-mega65-loader" ;;
+            esac
+
+            # machine code packed in with the program by exomizer
+            extra=""
+            case "$f" in
+              wifi/src/wifi-c64.bas)  extra="wifi/src/meatloaf-c64-screen-sys49152.prg" ;;
+            esac
+
+            echo "Building $f → $outdir/${name}"
+            if [ -n "$extra" ]; then
+              petcat $flags -o "/tmp/${name}-basic.prg" "$f"
+              exomizer sfx basic -q -o "$outdir/${name}" "/tmp/${name}-basic.prg" $extra
+            else
+              petcat $flags -o "$outdir/${name}" "$f"
+            fi
           done
 
       - name: commit prg files
