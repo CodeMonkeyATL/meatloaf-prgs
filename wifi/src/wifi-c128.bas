@@ -1,12 +1,12 @@
 ;wifi-c128.prg ==1c01==
-   10 print chr$(142):print"{clr}"
-   11 print "w-wifi settings":print"r-reset ml":print"q-quit":print
+   10 print chr$(14):print"{clr}"
+   11 print "W-Wifi Settings":print"R-Reset ML":print"Q-Quit":print
    12 get a$
    13 ifa$="w"thengoto20
    14 ifa$="r"thengosub520:goto 12
    15 ifa$="q"thenprint"{clr}":end
    16 goto 12
-   20 open1,30,15,"wifi":input#1,nf:close1:ifnfthenprint"needs meatloaf fw 20261223 or newer":goto12
+   20 open1,30,15,"wifi":input#1,nf:close1:ifnfthenprint"Needs Meatloaf FW 20261223 or newer":goto12
    21 print "{clr}Meatloaf WIFI SSID CFG by -Deadline-":printchr$(14)
    22 print " >github.com/cityxen/meatloaf-prgs/wifi":print
    23 gosub500:print "Current WIFI SSID : "+a$
