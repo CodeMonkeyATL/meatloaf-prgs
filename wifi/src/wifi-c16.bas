@@ -1,6 +1,6 @@
 ;wifi-c16.prg ==1001==
    10 print chr$(142):print"{clr}"
-   11 print "W-Wifi Settings":print"R-Reset ML":print"Q-Quit":print
+   11 print "w-wifi settings":print"r-reset ml":print"q-quit":print
    12 get a$
    13 ifa$="w"thengoto20
    14 ifa$="r"thengosub520:goto 12
