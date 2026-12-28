@@ -42,6 +42,9 @@
 3300 ifrhthenopen1,dr,15,"ui":input#1,en,em$,et,es:close1:return
 3310 em$=h$+h$:return
 
+3350 ifrhthenopen1,dr,15,"wifi:mac":input#1,en,s$:close1:return
+3360 en=0:s$="00:80:10:aa:bb:cc":return
+
 3600 v=len(em$):bi$="{reverse on}{red}"+em$+"{blu}{reverse off}":bc=2:bp=4+(v>16)*(v-16):gosub20000
 3800 bi$="{blu}Try again? (Y/N) ":bc=2:bp=1:gosub20000
 3820 gets$:ifs$<>"y"ands$<>"n"then3820
@@ -58,8 +61,10 @@
 4200 bc=1
 4205 gosub3000:bi$="Current SSID:":gosub20000:ifsc$=""thensc$="Not set"
 4220 bi$=sc$:iflen(sc$)>20thenbi$=left$(sc$,12)+"{$5f}"+right$(sc$,7)
-4230 bc=3:gosub20000:ifem$>"d"thenbi$="WiFi "+em$:bc=4:goto20000
-4240 bi$="IP "+ip$:bc=3:gosub20000:bi$="Signal "+str$(rs)+" dBm":bc=4:goto20000
+4230 bc=3:gosub20000:bi$="WiFi "+em$:ifem$<"d"thenbi$="IP "+ip$
+4240 gosub20000:gosub3350:bi$=s$:ifen=0thengosub20000
+4250 bc=4:ifem$>"d"then20030
+4260 bi$="Signal "+str$(rs)+" dBm":goto20000
 
 4300 print"{clr}":gosub3300:bi$="Firmware version:":bc=1:gosub20000:em$=mid$(em$,14)
 4310 forx=1tolen(em$)step20:bi$=mid$(em$,x,20):bc=3:gosub20000:next
