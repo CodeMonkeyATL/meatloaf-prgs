@@ -1,34 +1,109 @@
 ;wifi-c64.prg ==0801==
-   10 print chr$(142):sys49152
-   12 get a$
-   13 ifa$="w"thengoto20
-   14 ifa$="r"thengosub520:goto 12
-   15 ifa$="q"thenprint"{clr}":end
-   16 goto 12
-   20 open1,30,15,"wifi":input#1,nf:close1:ifnfthenprint"{red}needs meatloaf fw 20261223 or newer":goto12
-   21 print "{clr}{grn}Meatloaf WIFI SSID CFG by {red}-{gry1}Dea{gry2}dl{gry3}ine{red}-":printchr$(14)
-   22 print " >{yel}github.com/cityxen/meatloaf-prgs/wifi":print
-   23 gosub500:print "{grn}Current WIFI SSID {wht}: {yel}{rvon} "+a$
-   24 gosub510:print "{grn}Current WIFI IP   {wht}: {yel}{rvon}"+a$
-   25 print:print "{grn}Meatloaf FW {wht}: {yel}{rvon}";
-   30 open 1,30,15,"ui":input#1,en,em$,et,es:close1
-   35 print mid$(em$,14):print:print
-   40 print"{grn}Scanning WIFI APs{wht}...":print
-   50 gosub 600:ifs>0thenforx=1tos:gosub 700:print"{yel}{rvon}"+s$+"{rvof}":next
-   70 print:input "{grn}Enter NEW WIFI SSID {wht}";s$
-   80 input "{grn}Enter NEW WIFI Password {wht}";p$
-  100 gosub 505:print 
-  140 gosub 500:print "{grn}SET WIFI SSID TO {wht}: {yel}{rvon} "+a$
-  150 gosub 510:print "{grn}         WIFI IP {wht}: {yel}{rvon} "+a$
-  499 end
-  500 open1,30,15,"wifi":input#1,en,w$,a$,ip$,rs$:close1:return
-  505 open1,30,15,"wifi:connect,"+s$+","+p$:input#1,en,a$:close1:ifenthenprint"{red}"a$
-  506 return
-  510 gosub500:a$=ip$:return
-  520 open1,30,15,"reset":close1:return
-  600 open1,30,15,"wifi:scan":input#1,en,s$:close1:s=val(s$):ifenthenprint"{red}"s$
-  601 return
-  700 z$="wifi:scan,"+str$(x)
-  710 open1,30,15,z$:input#1,en,r$,s$:close1: return
-  
-  
+10 rem meatloaf wifi, c64 version: wifi-vic20's features on deadline's screen
+20 dv=30:rh=1:ts$="connected":print chr$(142)chr$(8);
+30 nf=0:if rh then open1,dv,15,"wifi":input#1,nf:close1
+
+100 rem menu: the screen at 49152 lists the keys
+110 print chr$(142);:sys49152
+120 if nf then gosub 900
+130 poke198,0
+140 get a$:if a$="" then 140
+150 k=0:for x=1 to 8:if a$=mid$("irq?wsle",x,1) then k=x
+160 next:if k=0 or (k>4 and nf<>0) then 140
+170 print chr$(14)"{clr}";:on k gosub 2000,3000,180,4000,5000,6000,7000,8000:goto100
+180 print chr$(142)chr$(9)"{clr}";:end
+
+900 rem older firmware: a note in the menu's free corner
+910 y=17:gosub 950:print"{red}update ml";
+920 y=18:gosub 950:print"firmware";
+930 y=19:gosub 950:print"20261223+";
+940 y=20:gosub 950:print"for wifi";:return
+950 poke781,y:poke782,30:poke783,0:sys65520:return
+
+990 print:print"{wht}Press any key"
+992 poke198,0
+994 get a$:if a$="" then 994
+996 return
+
+2000 rem i: firmware version, then the wifi status
+2010 print"{grn}Firmware version:":gosub 9300:print"{yel} "mid$(em$,14)
+2020 if nf then 2040
+2030 gosub 2100:goto 990
+2040 print:print"{red}WiFi needs Meatloaf firmware":print"20261223 or newer":goto990
+2100 gosub 9000:print:print"{grn}Current SSID:":if sc$="" then sc$="Not set"
+2110 print"{yel} "sc$:if em$<>"connected" then print"{wht}WiFi "em$:return
+2120 print"{grn}IP      {yel}"ip$:print"{grn}Signal  {yel}"rs"dBm":return
+
+3000 rem r: reset the meatloaf
+3010 if rh then open1,dv,15,"reset":close1
+3020 print"{grn}Meatloaf reset:":print"{wht}Restarting...":goto 990
+
+4000 rem ?: help
+4010 print"{grn}Meatloaf WiFi by {red}-{gry1}Dea{gry2}dl{gry3}ine{red}-"
+4020 print"{wht} v2 by CodeMonkeyATL"
+4030 print"{yel} github.com/cityxen/meatloaf-prgs":print
+4040 print"{red}W{wht}: Join a network (SSID, password)"
+4050 print"{cyn}I{wht}: Status, firmware version"
+4060 print"{cyn}S{wht}: Scan for networks"
+4070 print"{red}L{wht}: List saved networks, forget one"
+4080 print"{red}E{wht}: WiFi on/off"
+4090 print"{red}R{wht}: Reset Meatloaf"
+4100 print"{cyn}Q{wht}: Quit"
+4110 print"{cyn}?{wht}: This help":goto 990
+
+5000 rem w: join a network, with a retry
+5010 gosub 2100:if em$="disabled" then 990
+5020 gosub 6100
+5030 sn$="":print:print"{wht}New SSID, Return=back":input sn$:if sn$="" then return
+5040 pn$="":print"Password, Return=saved/open":input pn$
+5050 print:print"Connecting...":gosub 9100
+5060 if en=0 then 5080
+5065 print"{red}"em$:print"{wht}Try again? (Y/N)":gosub 9900
+5070 if s$="y" then print"{clr}";:goto 5010
+5075 return
+5080 print"{grn}Joined: {yel}"sc$:print"{grn}IP:     {yel}"ip$:goto 990
+
+6000 rem s: scan, each network with a signal bar
+6010 gosub 6100:goto 990
+6100 print:print"{grn}Scanning WiFi APs...":gosub 9200:if en then print"{red}"em$:return
+6110 if s=0 then print"{wht}No networks found":return
+6120 for x=1 to s:gosub 9250:p=val(em$):i=-(p>-80)-(p>-70)-(p>-60)
+6130 print"{grn}"left$("{$a2}{$a2}{$a2}{$a2}",i+1)spc(4-i)"{yel}"s$:next:return
+
+7000 rem l: saved networks, forget one
+7010 print"{grn}Saved WiFi networks:":x=0:gosub 9400:s=val(s$)
+7020 if s=0 then print"{wht}None":goto 990
+7030 for x=1 to s:gosub 9400:print"{yel}"x;s$:next
+7040 sn$="":print:print"{wht}Forget #, Return=back":input sn$:if sn$="" then return
+7050 gosub 9450:print"{wht}"em$" "sc$:goto 990
+
+8000 rem e: wifi on or off
+8010 gosub 9000:z$="wifi:enable":if em$<>"disabled" then z$="wifi:disable"
+8020 if rh then open1,dv,15,z$:input#1,en,s$:close1
+8030 if rh then 8040
+8035 ts$="connected":s$="enabled":if em$<>"disabled" then ts$="disabled":s$=ts$
+8040 print"{grn}WiFi "s$:goto 990
+
+9000 rem meatloaf commands; rh=0 is test mode, made-up answers for emulators
+9010 if rh then open1,dv,15,"wifi":input#1,en,em$,sc$,ip$,rs:close1:return
+9020 em$=ts$:sc$="testssid":ip$="12.12.12.12":rs=-50:return
+9100 z$="wifi:connect,"+sn$+","+pn$
+9105 if rh then open1,dv,15,z$:input#1,en,em$,sc$,ip$:close1:return
+9110 en=-(sn$<>"testssid"):em$="test fail":sc$=sn$:ip$="12.12.12.12":return
+9200 if rh then open1,dv,15,"wifi:scan":input#1,en,em$:close1:s=val(em$):return
+9210 en=0:s=5:return
+9250 if rh then open1,dv,15,"wifi:scan,"+str$(x):input#1,en,em$,s$:close1:return
+9260 em$=str$(-20-15*x):s$="Home-AP<"+str$(x)+">":return
+9300 if rh then open1,dv,15,"ui":input#1,en,em$,et,es:close1:return
+9310 em$="MEATLOAF CBM v1.2.3":return
+9400 z$="wifi:list":if x then z$=z$+","+str$(x)
+9410 if rh then open1,dv,15,z$:input#1,en,s$:close1:return
+9420 s$="2":if x then s$="Home-AP<"+str$(x)+">"
+9430 return
+9450 if rh then open1,dv,15,"wifi:forget,"+sn$:input#1,en,em$,sc$:close1:return
+9460 en=0:em$="forgot":sc$=sn$:return
+
+9900 rem y or n, into s$
+9910 poke198,0
+9920 get s$:if s$<>"y" and s$<>"n" then 9920
+9930 return
