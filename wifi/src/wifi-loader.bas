@@ -1,3 +1,4 @@
+    1 rem*
    10 fora=0to6:readb:poke320+a,b:next
    20 sys320:a=0:b=peek(327)
    30 ifb<>226then60
@@ -8,7 +9,6 @@
    80 ifb=18thena=5
    81 mc=0:sj=0:poke40320,0:b=peek(39936)
    82 ifb=214thenmc=1:sj=peek(40000)=76
-   83 printmc:printsj
    90 goto200
   100 ifb=246thena=6
   110 ifb=61thena=7
@@ -16,14 +16,16 @@
   210 print"{clr}meatloaf wifi loader{down}"
   215 print"system: "sy$(a):ifa=0thenend
   230 ld=186:ifa=6thenld=174
-  232 poke 250,ld
   235 ifa<3ora=6ora=7ormc=0then270
   240 a=8:print"mega-cart detected"
   250 ifsj=0thenprint"sjload not installed":goto270
   260 print "sjload ok, used":sys40000
   270 forb=1to8:readprg$(b):next
-  280 print "loading..."
-  290 dr=peek(ld):loadprg$(a),dr
+  280 kb=631:kn=198:tb=43:ifa=6thenkb=1319:kn=239
+  285 ifa=7thenkb=842:kn=208:tb=45
+  287 m=peek(tb)+256*peek(tb+1)+5:ifpeek(m)=33thenpokem,42:print"load failed, run to retry":end
+  290 dr=peek(ld):print"{clr}{down}{down}{down}load"chr$(34)prg$(a)chr$(34)","dr"{home}"
+  295 forb=0to4:pokekb+b,asc(mid$(chr$(13)+"run"+chr$(13),b+1,1)):next:pokem,33:pokekn,5:end
   300 data173,252,255,141,71,01,96
   310 data "not supported","c64","c64dtv","vic unexpanded"
   320 data "vic +3k","vic +8/16/24k","c16-plus4","c128"
