@@ -102,8 +102,10 @@
 9260 em$=str$(-20-15*x):s$="Home-AP<"+str$(x)+">":return
 9300 if rh then open1,dv,15,"ui":input#1,en,em$,et,es:close1:return
 9310 em$="MEATLOAF CBM v1.2.3":return
-9350 if rh then open1,dv,15,"wifi:mac":input#1,en,s$:close1:return
+9350 if rh then open1,dv,15,"wifi:mac":s$="":goto 9370
 9360 en=0:s$="00:80:10:aa:bb:cc":return
+9370 get#1,z$:if z$<>chr$(13) then s$=s$+z$:if st=0 then 9370
+9380 close1:en=val(s$):s$=mid$(s$,3):return
 9400 z$="wifi:list":if x then z$=z$+","+str$(x)
 9410 if rh then open1,dv,15,z$:input#1,en,s$:close1:return
 9420 s$="2":if x then s$="Home-AP<"+str$(x)+">"
