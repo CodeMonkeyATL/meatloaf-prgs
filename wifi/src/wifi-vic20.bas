@@ -62,7 +62,7 @@
 4205 gosub3000:bi$="Current SSID:":gosub20000:ifsc$=""thensc$="Not set"
 4220 bi$=sc$:iflen(sc$)>20thenbi$=left$(sc$,12)+"{$5f}"+right$(sc$,7)
 4230 bc=3:gosub20000:bi$="WiFi "+em$:ifem$<"d"thenbi$="IP "+ip$
-4240 gosub20000:gosub3350:bi$=s$:ifen=0thengosub20000
+4240 gosub20000:gosub3350:bi$="MAC"+s$:ifen=0thengosub20000
 4250 bc=4:ifem$>"d"then20030
 4260 bi$="Signal "+str$(rs)+" dBm":goto20000
 
