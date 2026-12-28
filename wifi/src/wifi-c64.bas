@@ -31,8 +31,11 @@
 2030 gosub 2100:goto 990
 2040 print:print"{red}WiFi needs Meatloaf firmware":print"20261223 or newer":goto990
 2100 gosub 9000:print:print"{grn}Current SSID:":if sc$="" then sc$="Not set"
-2110 print"{yel} "sc$:if em$<>"connected" then print"{wht}WiFi "em$:return
-2120 print"{grn}IP      {yel}"ip$:print"{grn}Signal  {yel}"rs"dBm":return
+2110 print"{yel} "sc$:if em$<>"connected" then print"{wht}WiFi "em$:goto 2140
+2120 print"{grn}IP      {yel}"ip$:gosub 2140
+2130 print"{grn}Signal  {yel}"rs"dBm":return
+2140 gosub 9350:if en=0 then print"{grn}MAC     {yel}"s$
+2150 return
 
 3000 rem r: reset the meatloaf
 3010 if rh then open1,dv,15,"reset":close1
@@ -96,6 +99,10 @@
 9260 em$=str$(-20-15*x):s$="Home-AP<"+str$(x)+">":return
 9300 if rh then open1,dv,15,"ui":input#1,en,em$,et,es:close1:return
 9310 em$="MEATLOAF CBM v1.2.3":return
+9350 if rh then open1,dv,15,"wifi:mac":s$="":goto 9370
+9360 en=0:s$="00:80:10:aa:bb:cc":return
+9370 get#1,z$:if z$<>chr$(13) then s$=s$+z$:if st=0 then 9370
+9380 close1:en=val(s$):s$=mid$(s$,3):return
 9400 z$="wifi:list":if x then z$=z$+","+str$(x)
 9410 if rh then open1,dv,15,z$:input#1,en,s$:close1:return
 9420 s$="2":if x then s$="Home-AP<"+str$(x)+">"
