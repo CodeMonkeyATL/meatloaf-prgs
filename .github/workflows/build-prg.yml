@@ -68,7 +68,8 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then
             # deleted files (d) are left out: there is nothing to build
-            files=$(git diff --name-only --diff-filter=d ${{ github.event.pull_request.base.sha }} ${{ github.event.pull_request.head.sha }} | grep '\.bas$' || true)
+            # join with spaces: $GITHUB_OUTPUT takes a single line
+            files=$(git diff --name-only --diff-filter=d ${{ github.event.pull_request.base.sha }} ${{ github.event.pull_request.head.sha }} | grep '\.bas$' | tr '\n' ' ' || true)
           elif [ -n "$INPUT_FILE" ]; then
             # a manual run for one file: it must be a tracked .bas file
             if [[ "$INPUT_FILE" != *.bas ]] || ! git ls-files --error-unmatch -- "$INPUT_FILE" >/dev/null 2>&1; then
@@ -77,7 +78,7 @@ jobs:
             fi
             files="$INPUT_FILE"
           else
-            files=$(git ls-files '*.bas')
+            files=$(git ls-files '*.bas' | tr '\n' ' ')
           fi
           echo "files=$files" >> $GITHUB_OUTPUT
 
